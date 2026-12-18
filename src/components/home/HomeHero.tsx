@@ -41,7 +41,7 @@ export default function HomeHero() {
         ease: "expo.out",
         delay: 0.3,
       });
-      gsap.from(".scroll-hint", { autoAlpha: 0, y: 12, duration: 1, delay: 1.3 });
+      gsap.from(".scroll-hint-in", { autoAlpha: 0, y: 12, duration: 1, delay: 1.3 });
 
       const orbit = (el: Element) => {
         const d = (el as HTMLElement).dataset;
@@ -62,8 +62,10 @@ export default function HomeHero() {
       gsap.ticker.add(follow);
 
       const mm = gsap.matchMedia();
-      mm.add({ desktop: "(min-width: 768px)", mobile: "(max-width: 767px)" }, (ctx) => {
+      mm.add({ desktop: "(min-width: 1024px)", mobile: "(max-width: 1023px)" }, (ctx) => {
         const mobile = !!ctx.conditions?.mobile;
+        // blur filters are costly on phones and make scrolling stutter, so phones skip them
+        const blur = (px: number) => (mobile ? "blur(0px)" : `blur(${px}px)`);
         Object.assign(s, initialJarState());
 
         const tl = gsap.timeline({
@@ -79,7 +81,7 @@ export default function HomeHero() {
               rotation: (_: number, el: Element) => Number((el as HTMLElement).dataset.dir) * 26,
               yPercent: -78,
               scale: 1.18,
-              filter: "blur(14px)",
+              filter: blur(14),
               autoAlpha: 0,
               transformOrigin: "50% 100%",
               duration: 1.4,
@@ -88,7 +90,7 @@ export default function HomeHero() {
             },
             0.1,
           )
-          .to(".hero-word", { opacity: 0.22, filter: "blur(5px)", scale: 0.97, duration: 1.1 }, 0.6)
+          .to(".hero-word", { opacity: 0.22, filter: blur(5), scale: 0.97, duration: 1.1 }, 0.6)
           // lid drops from above, body rises from below, both large
           .to(s, { y: mobile ? 0.02 : -0.07, duration: 1.3, ease: "power3.out" }, 0.7)
           .to(s, { lid: 0.55, duration: 1.3, ease: "power3.out" }, 0.7)
@@ -105,7 +107,7 @@ export default function HomeHero() {
               x: (_: number, el: Element) => (mobile ? 0 : orbit(el).x),
               y: (_: number, el: Element) => (mobile ? 40 : orbit(el).y),
               scale: 0.6,
-              filter: "blur(14px)",
+              filter: blur(14),
             },
             { autoAlpha: 1, x: 0, y: 0, scale: 1, filter: "blur(0px)", duration: 1, stagger: 0.14, ease: "power3.out" },
             3.6,
@@ -113,13 +115,13 @@ export default function HomeHero() {
           .fromTo(".bot-icon", { rotation: -160 }, { rotation: 0, duration: 1, stagger: 0.14, ease: "power3.out" }, 3.6)
           .to(s, { rotY: 0.14, duration: 1.4 }, 4.4)
           // clear the stage
-          .to(".bot-card", { autoAlpha: 0, y: "-=140", filter: "blur(12px)", duration: 0.7, stagger: 0.04, ease: "power2.in" }, 5.6)
+          .to(".bot-card", { autoAlpha: 0, y: "-=140", filter: blur(12), duration: 0.7, stagger: 0.04, ease: "power2.in" }, 5.6)
           .to(".hero-word", { opacity: 0, duration: 0.6 }, 5.6)
           // circle + hand arrive, jar lands on the palm
           .fromTo(".teal-circle", { scale: 0.4, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 1, ease: "power2.out" }, 5.9)
           .fromTo(
             ".hand",
-            { xPercent: 45, autoAlpha: 0, filter: "blur(10px)" },
+            { xPercent: 45, autoAlpha: 0, filter: blur(10) },
             { xPercent: 0, autoAlpha: 1, filter: "blur(0px)", duration: 1, ease: "power3.out" },
             6.0,
           )
@@ -131,7 +133,7 @@ export default function HomeHero() {
           // benefits rise from below out of a blur
           .fromTo(
             ".benefit",
-            { autoAlpha: 0, y: 70, filter: "blur(14px)" },
+            { autoAlpha: 0, y: 70, filter: blur(14) },
             { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 0.8, stagger: 0.2, ease: "power2.out" },
             6.4,
           )
@@ -150,7 +152,7 @@ export default function HomeHero() {
   );
 
   return (
-    <section ref={root} className="relative h-[720vh]">
+    <section ref={root} className="relative h-[480vh] md:h-[560vh] lg:h-[720vh]">
       <CursorRing />
       <div className="grain sticky top-0 h-svh overflow-hidden bg-[#d4e9f4]">
         {/* 1. giant word */}
@@ -165,7 +167,7 @@ export default function HomeHero() {
         </div>
 
         {/* 5. teal circle + hand, behind the jar */}
-        <div className="teal-circle invisible absolute left-1/2 top-[30%] aspect-square w-[78vw] -translate-x-1/2 -translate-y-1/2 md:left-[70%] md:top-1/2 md:h-[58vh] md:w-auto">
+        <div className="teal-circle invisible absolute left-1/2 top-[30%] aspect-square w-[78vw] -translate-x-1/2 -translate-y-1/2 lg:left-[70%] lg:top-1/2 lg:h-[58vh] lg:w-auto">
           <div className="absolute inset-0 rounded-full bg-[#b9ddd6]" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <div className="hand-float absolute inset-0 origin-[85%_60%]">
@@ -183,17 +185,19 @@ export default function HomeHero() {
         </div>
 
         {/* 2. blades in front of the word */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[50svh] md:h-[84svh]">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[50svh] lg:h-[84svh]">
           <AloeCluster className="h-full w-full" />
         </div>
 
-        <div className="scroll-hint absolute bottom-6 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 text-xs uppercase tracking-[0.3em] text-white">
-          Scroll to breathe
-          <span className="block h-8 w-px animate-pulse bg-white/70" />
+        <div className="scroll-hint absolute bottom-32 left-1/2 lg:bottom-6 flex -translate-x-1/2 flex-col items-center gap-2 text-xs uppercase tracking-[0.3em] text-white">
+          <span className="scroll-hint-in flex flex-col items-center gap-2">
+            Scroll to breathe
+            <span className="block h-8 w-px animate-pulse bg-white/70" />
+          </span>
         </div>
 
         {/* 4. five botanical cards */}
-        <div className="pointer-events-none absolute inset-x-4 bottom-8 grid grid-cols-3 gap-x-2 gap-y-6 md:inset-0 md:block">
+        <div className="pointer-events-none absolute inset-x-3 bottom-[max(7rem,14svh)] flex flex-wrap justify-center gap-x-1 gap-y-4 sm:inset-x-10 lg:inset-0 lg:block">
           {homeCards.map((b, i) => (
             <article
               key={b.key}
@@ -202,7 +206,7 @@ export default function HomeHero() {
               style={{ "--x": b.x, "--y": b.y } as React.CSSProperties}
               data-cursor
               tabIndex={0}
-              className="bot-card group pointer-events-auto invisible flex flex-col items-center text-center outline-none md:absolute md:left-[var(--x)] md:top-[var(--y)] md:w-60 md:-translate-x-1/2"
+              className="bot-card group pointer-events-auto invisible flex w-[31%] flex-col items-center text-center outline-none sm:w-[28%] lg:absolute lg:left-[var(--x)] lg:top-[var(--y)] lg:w-60 lg:-translate-x-1/2"
             >
               <div className="bob relative" style={{ animationDelay: `${i * -0.7}s` }}>
                 <div className="relative transition-[scale] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.2] group-focus-visible:scale-[1.2]">
@@ -215,7 +219,7 @@ export default function HomeHero() {
                   <span aria-hidden className="absolute -inset-4 rounded-full opacity-0 transition-opacity duration-500 group-hover:opacity-100">
                     <span className="spin-slow block size-full rounded-full border-2 border-dashed border-mint/70 [animation-direction:reverse]" />
                   </span>
-                  <div className="bot-icon relative size-20 overflow-hidden rounded-full border-4 border-white shadow-[0_0_0_6px_rgba(255,255,255,.35),0_18px_40px_-14px_rgba(16,48,28,.45)] transition-[border-color,box-shadow] duration-500 group-hover:border-sun group-hover:shadow-[0_0_0_8px_rgba(245,220,28,.35),0_28px_60px_-16px_rgba(16,48,28,.55)] md:size-32">
+                  <div className="bot-icon relative size-20 sm:size-24 overflow-hidden rounded-full border-4 border-white shadow-[0_0_0_6px_rgba(255,255,255,.35),0_18px_40px_-14px_rgba(16,48,28,.45)] transition-[border-color,box-shadow] duration-500 group-hover:border-sun group-hover:shadow-[0_0_0_8px_rgba(245,220,28,.35),0_28px_60px_-16px_rgba(16,48,28,.55)] lg:size-32">
                     <span className="block size-full transition-[scale] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.18]">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={b.photo} alt={b.name} draggable={false} className="ken size-full object-cover" style={{ animationDelay: `${i * -1.6}s` }} />
@@ -223,23 +227,23 @@ export default function HomeHero() {
                   </div>
                 </div>
               </div>
-              <h3 className="mt-2 text-sm font-semibold text-ink transition-[color,translate] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-1.5 group-hover:text-mint md:mt-4 md:text-lg">{b.name}</h3>
-              <p className="mt-1 hidden text-sm text-ink-soft transition-[translate,color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-1.5 group-hover:text-ink md:block">{b.text}</p>
+              <h3 className="mt-2.5 rounded-full bg-white/85 px-2.5 py-1 text-xs font-semibold leading-tight text-ink shadow-[0_4px_14px_-6px_rgba(16,48,28,.35)] transition-[color,translate] lg:bg-transparent lg:p-0 lg:shadow-none duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-1.5 group-hover:text-mint sm:text-sm lg:mt-4 lg:text-lg">{b.name}</h3>
+              <p className="mt-1 hidden text-sm text-ink-soft transition-[translate,color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-1.5 group-hover:text-ink lg:block">{b.text}</p>
             </article>
           ))}
         </div>
 
         {/* 5. zigzag benefit rows */}
-        <ul className="pointer-events-none absolute inset-x-5 bottom-20 space-y-4 md:inset-x-auto md:bottom-auto md:left-[13%] md:top-1/2 md:w-[30rem] md:-translate-y-1/2 md:space-y-10">
+        <ul className="pointer-events-none absolute inset-x-5 bottom-[max(7rem,13svh)] space-y-4 sm:inset-x-10 sm:grid sm:grid-cols-2 sm:gap-x-8 sm:gap-y-6 sm:space-y-0 lg:block lg:inset-x-auto lg:bottom-auto lg:left-[13%] lg:top-1/2 lg:w-[30rem] lg:-translate-y-1/2 lg:space-y-10">
           {homeBenefits.map((b, i) => {
             const media =
               b.media === "icon" ? (
                 <span className="bob relative shrink-0 transition-[scale] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.22]" style={{ animationDelay: `${i * -0.9}s` }}>
                   <span aria-hidden className="absolute -inset-4 rounded-full bg-mint/30 opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100" />
                   <span aria-hidden className="ring-pulse absolute inset-0 rounded-full border-2 border-white" style={{ animationDelay: `${i * -0.7}s` }} />
-                  <span className="relative grid size-16 place-items-center rounded-full bg-white text-mint shadow-[0_0_0_8px_rgba(255,255,255,.45)] md:size-28">
+                  <span className="relative grid size-16 place-items-center rounded-full bg-white text-mint shadow-[0_0_0_8px_rgba(255,255,255,.45)] lg:size-28">
                     <span className="herb-wiggle block" style={{ animationDelay: `${i * -0.6}s` }}>
-                      <BenefitIcon name={b.key} className="size-6 md:size-8" />
+                      <BenefitIcon name={b.key} className="size-6 lg:size-8" />
                     </span>
                   </span>
                 </span>
@@ -251,22 +255,22 @@ export default function HomeHero() {
                   <span aria-hidden className="absolute -inset-1.5 rounded-full opacity-70 transition-opacity duration-500 group-hover:opacity-100">
                     <span className="spin-slow block size-full rounded-full bg-[conic-gradient(from_0deg,#2f9e44,#f5dc1c_30%,transparent_45%,transparent_70%,#2f9e44)] [mask:radial-gradient(farthest-side,transparent_calc(100%-3px),black_calc(100%-2px))]" />
                   </span>
-                  <span className="relative block size-16 overflow-hidden rounded-full shadow-md ring-4 ring-white/80 md:size-28">
+                  <span className="relative block size-16 overflow-hidden rounded-full shadow-md ring-4 ring-white/80 lg:size-28">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={b.photo} alt={b.photoAlt ?? ""} className="ken size-full object-cover" style={{ animationDelay: `${i * -2}s` }} />
                   </span>
                 </span>
               );
             return (
-              <li key={b.key} data-cursor tabIndex={0} className="benefit group pointer-events-auto invisible flex items-center gap-4 outline-none md:ml-[var(--in)]" style={{ "--in": b.indent } as React.CSSProperties}>
+              <li key={b.key} data-cursor tabIndex={0} className="benefit group pointer-events-auto invisible flex items-center gap-4 outline-none lg:ml-[var(--in)]" style={{ "--in": b.indent } as React.CSSProperties}>
                 {b.side === "left" && media}
                 <div className={`max-w-64 transition-[translate] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${b.side === "left" ? "group-hover:translate-x-2" : "group-hover:-translate-x-2"}`}>
-                  <h3 className="text-base font-semibold text-ink md:text-lg">
+                  <h3 className="text-base font-semibold text-ink lg:text-lg">
                     <span className="benefit-mark box-decoration-clone rounded-sm bg-[linear-gradient(#f5dc1c,#f5dc1c)] bg-[length:100%_100%] bg-left bg-no-repeat px-1">
                       {b.title}
                     </span>
                   </h3>
-                  <p className="hidden text-sm text-ink-soft md:block">{b.text}</p>
+                  <p className="hidden text-sm text-ink-soft lg:block">{b.text}</p>
                 </div>
                 {b.side === "right" && media}
               </li>

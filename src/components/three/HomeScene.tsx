@@ -78,7 +78,7 @@ export default function HomeScene({ state }: { state: React.RefObject<JarState> 
   }, []);
 
   return (
-    <Canvas dpr={[1, 2]} camera={{ position: [0, 0, 8], fov: 35 }} gl={{ antialias: true, alpha: true }}>
+    <Canvas dpr={[1, 1.75]} camera={{ position: [0, 0, 8], fov: 35 }} gl={{ antialias: true, alpha: true }}>
       <Studio />
       <Suspense fallback={null}>
         <Rig state={state} mouse={mouse} />

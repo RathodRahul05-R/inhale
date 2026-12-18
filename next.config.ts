@@ -5,7 +5,7 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   // product photos are resized in the browser first, so 6 photos stay well under this
   experimental: { serverActions: { bodySizeLimit: "12mb" } },
-  devIndicators: { position: "bottom-right" },
+  devIndicators: false,
   partialPrefetching: true,
   turbopack: {
     rules: {

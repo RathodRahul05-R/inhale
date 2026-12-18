@@ -27,7 +27,6 @@ export default function Nav() {
   const path = usePathname();
   const { count, open: openBag } = useCart();
   const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
   const [picked, setPicked] = useState<string | null>(null);
   const [hovered, setHovered] = useState<string | null>(null);
 
@@ -40,7 +39,6 @@ export default function Nav() {
 
   // once the new page has arrived, the route itself decides what is highlighted
   useEffect(() => {
-    setOpen(false);
     setPicked(null);
   }, [path]);
 
@@ -78,7 +76,7 @@ export default function Nav() {
         }`}
       >
         {/* page links */}
-        <ul className="hidden items-center gap-1 md:flex" onMouseLeave={() => setHovered(null)}>
+        <ul className="hidden items-center gap-1 lg:flex" onMouseLeave={() => setHovered(null)}>
           {links.map((l) => {
             const on = active === l.href;
             return (
@@ -109,25 +107,12 @@ export default function Nav() {
           })}
         </ul>
 
-        {/* mobile menu toggle */}
-        <button
-          className="grid size-10 place-items-center rounded-full transition-colors hover:bg-ink/5 md:hidden"
-          onClick={() => setOpen((o) => !o)}
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-        >
-          <span className="relative block h-3 w-5">
-            <span className={`absolute left-0 top-0 h-px w-5 bg-ink transition-transform duration-500 ${open ? "translate-y-1.5 rotate-45" : ""}`} />
-            <span className={`absolute bottom-0 left-0 h-px w-5 bg-ink transition-transform duration-500 ${open ? "-translate-y-1.5 -rotate-45" : ""}`} />
-          </span>
-        </button>
-
         {/* brand */}
         <Link
           href="/"
           onClick={() => setPicked("/")}
           aria-label="INHALE home"
-          className="group/brand absolute left-1/2 flex -translate-x-1/2 items-center gap-2 font-display text-lg tracking-[0.32em] md:gap-2.5 md:text-2xl"
+          className="group/brand flex items-center gap-2 pl-2 font-display text-lg tracking-[0.32em] md:gap-2.5 md:text-2xl lg:absolute lg:left-1/2 lg:-translate-x-1/2 lg:pl-0"
         >
           <Image
             src="/logo-cat.webp"
@@ -137,7 +122,7 @@ export default function Nav() {
             priority
             className="h-8 w-auto transition-transform duration-500 ease-[var(--ease-soft)] group-hover/brand:-rotate-6 group-hover/brand:scale-110 md:h-10"
           />
-          <span className="hidden sm:inline">INHALE</span>
+          <span>INHALE</span>
         </Link>
 
         <div className="flex items-center gap-1.5 md:gap-2">
@@ -182,41 +167,6 @@ export default function Nav() {
         </div>
       </nav>
 
-      {/* mobile menu */}
-      <AnimatePresence>
-        {open && (
-          <motion.ul
-            initial={{ opacity: 0, y: -12, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -12, scale: 0.98 }}
-            transition={{ duration: 0.4, ease: EASE }}
-            className="mt-2 space-y-1 rounded-[2rem] border border-white/70 bg-white/90 p-2 shadow-[0_18px_50px_-20px_rgba(16,48,28,.35)] backdrop-blur-xl md:hidden"
-          >
-            {links.map((l, i) => {
-              const on = active === l.href;
-              return (
-                <motion.li
-                  key={l.href}
-                  initial={{ opacity: 0, y: 24 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.06 * i, duration: 0.4, ease: EASE }}
-                  className="relative"
-                >
-                  {on && <motion.span layoutId="nav-active-m" transition={SPRING} className="absolute inset-0 rounded-full bg-sun" />}
-                  <Link
-                    href={l.href}
-                    onClick={() => setPicked(l.href)}
-                    aria-current={matches(path, l.href) ? "page" : undefined}
-                    className={`relative block rounded-full px-5 py-3 text-lg font-medium ${on ? "text-ink" : "text-ink/70"}`}
-                  >
-                    {l.label}
-                  </Link>
-                </motion.li>
-              );
-            })}
-          </motion.ul>
-        )}
-      </AnimatePresence>
     </motion.header>
   );
 }

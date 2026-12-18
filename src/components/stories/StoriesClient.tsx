@@ -73,7 +73,7 @@ export default function StoriesClient() {
         {stories.map((s, i) => (
           <article
             key={s.id}
-            className="story-card sticky top-[12vh] mb-[8vh] grid min-h-[72vh] origin-top items-center gap-10 overflow-hidden rounded-[40px] p-8 shadow-[0_40px_80px_-50px_rgba(16,48,28,.5)] md:grid-cols-[1.3fr_1fr] md:p-16"
+            className="story-card no-blur-touch sticky top-[12vh] mb-[8vh] grid min-h-[72vh] origin-top items-center gap-10 overflow-hidden rounded-[40px] p-8 shadow-[0_40px_80px_-50px_rgba(16,48,28,.5)] md:grid-cols-[1.3fr_1fr] md:p-16"
             style={{ background: s.color }}
           >
             <div>

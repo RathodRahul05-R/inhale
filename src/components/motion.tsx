@@ -23,7 +23,7 @@ export function Reveal({
   const Tag = motion[as];
   return (
     <Tag
-      className={className}
+      className={`no-blur-touch ${className}`}
       initial={{ opacity: 0, y: 36, filter: "blur(12px)" }}
       whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
       viewport={{ once: true, margin: "0px 0px -12% 0px" }}
@@ -56,7 +56,7 @@ export function WordReveal({ text, className = "" }: { text: string; className?:
   return (
     <p ref={ref} className={className}>
       {text.split(" ").map((w, i) => (
-        <span key={i} className="w inline-block">
+        <span key={i} className="w no-blur-touch inline-block">
           {w}&nbsp;
         </span>
       ))}

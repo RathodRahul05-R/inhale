@@ -28,6 +28,15 @@ body {
   overflow-x: hidden;
 }
 
+/* Phones and tablets: skip scroll-driven blur. It costs a lot of GPU time on small devices and
+   makes one-finger scrolling stutter. Elements still fade and move, just without the blur. */
+@media (max-width: 1023px), (pointer: coarse) {
+  .no-blur-touch { filter: none !important; }
+}
+
+/* Touch scrolling: vertical swipes always scroll the page, even over 3D scenes and carousels */
+canvas { touch-action: pan-y; }
+
 ::selection {
   background: var(--color-sun);
   color: var(--color-ink);

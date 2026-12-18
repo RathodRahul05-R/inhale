@@ -260,7 +260,7 @@ export default function AboutClient() {
       </section>
 
       {/* horizontal chapters */}
-      <section className="chapters relative h-[520vh]">
+      <section className="chapters relative h-[400vh] md:h-[520vh]">
         <div className="sticky top-0 flex h-svh items-center overflow-hidden">
           <div className="chapters-track flex gap-8 pl-6 pr-[10vw] md:pl-[8vw]">
             <div className="flex w-[80vw] shrink-0 flex-col justify-center md:w-[34vw]">

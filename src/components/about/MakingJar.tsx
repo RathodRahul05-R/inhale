@@ -150,7 +150,7 @@ export default function MakingJar() {
   );
 
   return (
-    <section ref={root} className="making relative h-[520vh]" aria-label="How a jar is made">
+    <section ref={root} className="making relative h-[400vh] md:h-[520vh]" aria-label="How a jar is made">
       <div className="sticky top-0 flex h-svh flex-col overflow-hidden pt-24 md:flex-row md:items-center md:pt-0">
         {/* soft backdrop */}
         <div className="pointer-events-none absolute inset-0 -z-10">

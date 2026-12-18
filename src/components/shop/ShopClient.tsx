@@ -70,7 +70,7 @@ export default function ShopClient({ products }: { products: ShopProduct[] }) {
             <>
               <ShopViewer cap={scent.cap} body={scent.body} spinKey={scent.id} />
               <p className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 text-[11px] uppercase tracking-[0.3em] text-ink/40">
-                Drag to turn
+                <span className="[@media(pointer:coarse)]:hidden">Drag to turn</span><span className="hidden [@media(pointer:coarse)]:inline">Swipe sideways to turn</span>
               </p>
             </>
           )}
@@ -277,7 +277,7 @@ function TiltCard({ children }: { children: React.ReactNode }) {
   const rx = useSpring(useTransform(my, [-0.5, 0.5], [7, -7]), { stiffness: 200, damping: 18 });
   const ry = useSpring(useTransform(mx, [-0.5, 0.5], [-9, 9]), { stiffness: 200, damping: 18 });
   return (
-    <div className="pack [perspective:1000px]">
+    <div className="pack no-blur-touch [perspective:1000px]">
       <motion.article
         onPointerMove={(e) => {
           const r = e.currentTarget.getBoundingClientRect();

@@ -31,7 +31,7 @@ function Spinner({ cap, body, spinKey }: { cap: string; body: string; spinKey: s
 /** Drag-to-turn product viewer; the jar re-colours and spins on scent change. */
 export default function ShopViewer({ cap, body, spinKey }: { cap: string; body: string; spinKey: string }) {
   return (
-    <Canvas dpr={[1, 2]} camera={{ position: [0, 0.3, 7.5], fov: 32 }} gl={{ alpha: true, antialias: true }}>
+    <Canvas dpr={[1, 1.75]} camera={{ position: [0, 0.3, 7.5], fov: 32 }} gl={{ alpha: true, antialias: true }}>
       <Studio />
       <Suspense fallback={null}>
         <PresentationControls global snap polar={[-0.3, 0.3]} azimuth={[-Infinity, Infinity]} speed={1.4}>

@@ -3,6 +3,7 @@ import { Bodoni_Moda, Manrope } from "next/font/google";
 import "./globals.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import TabBar from "@/components/TabBar";
 import { CartProvider } from "@/components/CartProvider";
 
 const bodoni = Bodoni_Moda({
@@ -30,6 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Nav />
           <main>{children}</main>
           <Footer />
+          <TabBar />
         </CartProvider>
       </body>
     </html>
